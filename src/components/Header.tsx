@@ -1,115 +1,94 @@
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import ThemeToggle from "./ThemeToggle";
+
+const menuItems = [
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Connect", href: "#contact" },
+];
 
 const Header = () => {
-  const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const threshold = window.innerHeight * 0.75;
+      setVisible(window.scrollY > threshold);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const menuItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
-  ];
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 px-6 md:px-12 transition-all duration-300",
-        scrolled ? "py-4 glass border-b" : "py-6"
+        "fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-out",
+        visible
+          ? "opacity-100 translate-y-0 pointer-events-auto"
+          : "opacity-0 -translate-y-6 pointer-events-none"
       )}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <a
-          href="#home"
-          className="text-xl md:text-2xl font-display font-bold tracking-tight"
-        >
-          Portfolio
-        </a>
-
-        {/* Desktop menu */}
-        <nav className="hidden md:flex items-center space-x-8">
-          <ul className="flex space-x-8">
-            {menuItems.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  className="text-foreground/80 hover:text-foreground font-medium text-sm tracking-wide transition-colors"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <ThemeToggle />
-        </nav>
-
-        {/* Mobile menu button */}
-        <div className="md:hidden flex items-center space-x-4">
-          <ThemeToggle />
-          <button
-            className="p-2 rounded-md"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+      {/* Desktop pill nav */}
+      <nav className="hidden md:flex items-center gap-1 px-2 py-2 rounded-full bg-[#f5ede0]/95 backdrop-blur-md border border-black/5 shadow-lg shadow-black/20">
+        {menuItems.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            className="px-5 py-2 rounded-full text-sm font-medium text-[#2a1810] hover:bg-[#2a1810]/10 transition-colors"
           >
-            <div className="w-6 flex flex-col gap-1.5">
-              <span
-                className={cn(
-                  "block h-0.5 bg-foreground transition-transform duration-300",
-                  mobileMenuOpen ? "translate-y-2 rotate-45" : ""
-                )}
-              ></span>
-              <span
-                className={cn(
-                  "block h-0.5 bg-foreground transition-opacity duration-300",
-                  mobileMenuOpen ? "opacity-0" : "opacity-100"
-                )}
-              ></span>
-              <span
-                className={cn(
-                  "block h-0.5 bg-foreground transition-transform duration-300",
-                  mobileMenuOpen ? "-translate-y-2 -rotate-45" : ""
-                )}
-              ></span>
-            </div>
-          </button>
-        </div>
-      </div>
+            {item.label}
+          </a>
+        ))}
+      </nav>
 
-      {/* Mobile menu */}
-      <div
-        className={cn(
-          "md:hidden absolute left-0 right-0 top-full glass border-b",
-          "transition-all duration-300 overflow-hidden",
-          mobileMenuOpen ? "max-h-64 py-6" : "max-h-0 py-0"
-        )}
-      >
-        <nav className="px-6">
-          <ul className="flex flex-col space-y-4">
+      {/* Mobile pill nav */}
+      <div className="md:hidden">
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f5ede0]/95 backdrop-blur-md border border-black/5 shadow-lg"
+        >
+          <div className="w-5 flex flex-col gap-1">
+            <span
+              className={cn(
+                "block h-0.5 bg-[#2a1810] transition-transform",
+                mobileMenuOpen ? "translate-y-1.5 rotate-45" : ""
+              )}
+            />
+            <span
+              className={cn(
+                "block h-0.5 bg-[#2a1810] transition-opacity",
+                mobileMenuOpen ? "opacity-0" : "opacity-100"
+              )}
+            />
+            <span
+              className={cn(
+                "block h-0.5 bg-[#2a1810] transition-transform",
+                mobileMenuOpen ? "-translate-y-1.5 -rotate-45" : ""
+              )}
+            />
+          </div>
+          <span className="text-sm font-medium text-[#2a1810]">Menu</span>
+        </button>
+
+        {mobileMenuOpen && (
+          <nav className="absolute top-full mt-2 left-1/2 -translate-x-1/2 min-w-[200px] rounded-2xl bg-[#f5ede0]/95 backdrop-blur-md border border-black/5 shadow-lg p-2">
             {menuItems.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  className="text-foreground/80 hover:text-foreground font-medium block py-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-4 py-2.5 rounded-xl text-sm font-medium text-[#2a1810] hover:bg-[#2a1810]/10 transition-colors"
+              >
+                {item.label}
+              </a>
             ))}
-          </ul>
-        </nav>
+          </nav>
+        )}
       </div>
     </header>
   );

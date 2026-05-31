@@ -101,6 +101,35 @@ export default {
 				float: {
 					'0%, 100%': { transform: 'translateY(0)' },
 					'50%': { transform: 'translateY(-10px)' }
+				},
+				scan: {
+					'0%': { transform: 'translateY(0)' },
+					'100%': { transform: 'translateY(calc(100% + 2px))' }
+				},
+				twinkle: {
+					'0%, 100%': { opacity: '0.2', transform: 'scale(0.9)' },
+					'50%': { opacity: '1', transform: 'scale(1.1)' }
+				},
+				firefly: {
+					'0%, 100%': { opacity: '0', transform: 'translate(0, 0)' },
+					'25%': { opacity: '1', transform: 'translate(10px, -12px)' },
+					'50%': { opacity: '0.6', transform: 'translate(-6px, -20px)' },
+					'75%': { opacity: '1', transform: 'translate(8px, -10px)' }
+				},
+				flicker: {
+					'0%, 100%': { transform: 'scaleY(1) scaleX(1)', opacity: '1' },
+					'25%': { transform: 'scaleY(1.08) scaleX(0.95)', opacity: '0.92' },
+					'50%': { transform: 'scaleY(0.95) scaleX(1.05)', opacity: '1' },
+					'75%': { transform: 'scaleY(1.05) scaleX(0.98)', opacity: '0.95' }
+				},
+				'bounce-slow': {
+					'0%, 100%': { transform: 'translateY(0)', opacity: '0.7' },
+					'50%': { transform: 'translateY(6px)', opacity: '1' }
+				},
+				shootingstar: {
+					'0%': { transform: 'translateX(0) translateY(0) rotate(20deg)', opacity: '0' },
+					'10%': { opacity: '1' },
+					'100%': { transform: 'translateX(120vw) translateY(30vh) rotate(20deg)', opacity: '0' }
 				}
 			},
 			animation: {
@@ -110,7 +139,12 @@ export default {
 				slideUp: 'slideUp 0.5s ease-out forwards',
 				slideInFromLeft: 'slideInFromLeft 0.5s ease-out forwards',
 				slideInFromRight: 'slideInFromRight 0.5s ease-out forwards',
-				float: 'float 6s ease-in-out infinite'
+				float: 'float 6s ease-in-out infinite',
+				twinkle: 'twinkle 3s ease-in-out infinite',
+				firefly: 'firefly 6s ease-in-out infinite',
+				flicker: 'flicker 0.6s ease-in-out infinite',
+				'bounce-slow': 'bounce-slow 2s ease-in-out infinite',
+				shootingstar: 'shootingstar 6s ease-in infinite'
 			}
 		}
 	},

@@ -1,235 +1,190 @@
-import { useState } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
-import { toast } from "sonner";
-import emailjs from "emailjs-com";
+
+const XIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const InstagramLogo = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 64 64"
+    className={className}
+    aria-hidden="true"
+  >
+    <defs>
+      <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+        <stop offset="0%" stopColor="#fdf497" />
+        <stop offset="5%" stopColor="#fdf497" />
+        <stop offset="45%" stopColor="#fd5949" />
+        <stop offset="60%" stopColor="#d6249f" />
+        <stop offset="90%" stopColor="#285AEB" />
+      </radialGradient>
+    </defs>
+    <rect width="64" height="64" rx="14" fill="url(#igGrad)" />
+    <rect
+      x="12"
+      y="12"
+      width="40"
+      height="40"
+      rx="10"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="4"
+    />
+    <circle
+      cx="32"
+      cy="32"
+      r="9"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="4"
+    />
+    <circle cx="45.5" cy="18.5" r="2.5" fill="#fff" />
+  </svg>
+);
+
+const CHANNELS = [
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    tagline: "Join the party.",
+    cta: "CONNECT",
+    href: "https://www.linkedin.com/in/saurav-mishra-965499241/",
+    color: "#0A66C2",
+    bg: "rgba(10, 102, 194, 0.12)",
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    tagline: "Send a raven.",
+    cta: "MESSAGE",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=saurav24242424@gmail.com",
+    color: "#EA4335",
+    bg: "rgba(234, 67, 53, 0.12)",
+  },
+  {
+    icon: XIcon,
+    label: "X",
+    tagline: "Follow the thread.",
+    cta: "FOLLOW",
+    href: "https://x.com/sauravmishra24",
+    color: "#000000",
+    iconColor: "#ffffff",
+    bg: "#000000",
+  },
+  {
+    icon: InstagramLogo,
+    label: "Instagram",
+    tagline: "Building in public.",
+    cta: "FOLLOW",
+    href: "https://www.instagram.com/saurav.mi/",
+    color: "#dc2743",
+    bg: "transparent",
+  },
+  {
+    icon: Github,
+    label: "GitHub",
+    tagline: "See the code.",
+    cta: "EXPLORE",
+    href: "https://github.com/sauravney",
+    color: "#181717",
+    bg: "rgba(24, 23, 23, 0.08)",
+  },
+];
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      const result = await emailjs.send(
-        "service_v1dq19p",
-        "template_qrf4g31",
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        },
-        "zLV_WB_EmjxQa8wRY"
-      );
-
-      toast.success("Message sent successfully!");
-      setFormData({ name: "", email: "", message: "" });
-    } catch (error) {
-      toast.error("Failed to send message. Please try again later.");
-      console.error(error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const contactInfo = [
-    {
-      icon: <Mail size={20} />,
-      label: "Email",
-      value: "saurav24242424@gmail.com",
-      href: "mailto:saurav2424242424@gmail.com",
-    },
-    {
-      icon: <Phone size={20} />,
-      label: "Phone",
-      value: "+91 6203103362",
-      href: "tel:+916203103362",
-    },
-    {
-      icon: <MapPin size={20} />,
-      label: "Location",
-      value: "Bengaluru ,India",
-    },
-  ];
-
   return (
-    <section id="contact" className="section-padding px-6 md:px-12 relative">
-      <div className="max-w-7xl mx-auto">
-        <AnimatedSection className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            Get in Touch
+    <section
+      id="contact"
+      className="relative px-4 sm:px-6 md:px-12 py-16 sm:py-24 md:py-32 overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(to bottom, #f5ede0 0%, #f1e6d2 50%, #efe2cb 100%)",
+      }}
+    >
+      {/* Soft ambient warmth */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[400px] rounded-full bg-[#ff7a3d]/10 blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[300px] rounded-full bg-amber-300/15 blur-3xl" />
+      </div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
+        <AnimatedSection className="text-center mb-12 sm:mb-16">
+          <p className="font-mono text-[10px] sm:text-xs tracking-[0.4em] text-[#c85a20] mb-2 sm:mb-3">
+            TREASURE FOUND
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-display font-extrabold tracking-tight text-[#1f2a20] mb-3">
+            Let's Connect
           </h2>
-          <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
-            Interested in working together? Feel free to reach out through the
-            form below or connect with me directly via email or social media.
+          <p className="text-[#5a4a38] text-sm sm:text-base">
+            take what you need, adventurer.
           </p>
         </AnimatedSection>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          <AnimatedSection animation="slideInFromLeft">
-            <div className="space-y-8">
-              <h3 className="text-2xl font-display font-bold mb-6">
-                Contact Information
-              </h3>
-
-              <div className="space-y-6">
-                {contactInfo.map((item) => (
-                  <div key={item.label} className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                      {item.icon}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-medium text-foreground/60 mb-1">
-                        {item.label}
-                      </h4>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="text-foreground hover:text-primary transition-colors"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-foreground">{item.value}</p>
-                      )}
-                    </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 max-w-6xl mx-auto">
+          {CHANNELS.map((ch) => {
+            const Icon = ch.icon;
+            return (
+              <AnimatedSection key={ch.label} animation="slideUp">
+                <a
+                  href={ch.href}
+                  target={ch.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    ch.href.startsWith("http") ? "noopener noreferrer" : undefined
+                  }
+                  className="group relative block h-full rounded-2xl border border-black/5 bg-white p-5 sm:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all"
+                >
+                  <div
+                    className={
+                      (ch.bg === "transparent"
+                        ? "w-14 h-14 sm:w-16 sm:h-16 "
+                        : "w-12 h-12 sm:w-14 sm:h-14 ") +
+                      "rounded-xl flex items-center justify-center mb-4 overflow-hidden transition-transform group-hover:scale-110"
+                    }
+                    style={{ background: ch.bg }}
+                  >
+                    <Icon
+                      className={
+                        ch.bg === "transparent"
+                          ? "w-full h-full"
+                          : "w-6 h-6 sm:w-7 sm:h-7"
+                      }
+                      style={{ color: ("iconColor" in ch ? ch.iconColor : ch.color) as string }}
+                    />
                   </div>
-                ))}
-              </div>
 
-              <div>
-                <h4 className="text-lg font-display font-semibold mb-4">
-                  Connect with me
-                </h4>
-                <div className="flex gap-4">
-                  <a
-                    href="https://github.com/sauravney"
-                    className="p-3 rounded-lg bg-secondary text-foreground hover:bg-primary hover:text-white transition-colors"
-                    aria-label="GitHub"
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#1f2a20] mb-1">
+                    {ch.label}
+                  </h3>
+                  <p className="text-[#6b5a44] text-xs sm:text-sm mb-5 leading-snug">
+                    {ch.tagline}
+                  </p>
+
+                  <span
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-widest"
+                    style={{ color: ch.color }}
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                    </svg>
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/saurav-mishra-965499241/"
-                    className="p-3 rounded-lg bg-secondary text-foreground hover:bg-primary hover:text-white transition-colors"
-                    aria-label="LinkedIn"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                      <rect x="2" y="9" width="4" height="12"></rect>
-                      <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </AnimatedSection>
-
-          <AnimatedSection animation="slideInFromRight">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-foreground/70 mb-2"
-                >
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-secondary border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  placeholder="Your name"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-foreground/70 mb-2"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-secondary border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  placeholder="Your email"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-foreground/70 mb-2"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 bg-secondary border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
-                  placeholder="Your message"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full flex items-center justify-center h-12 px-8 py-3 text-base font-medium text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-70"
-              >
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </button>
-            </form>
-          </AnimatedSection>
+                    {ch.cta}
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </a>
+              </AnimatedSection>
+            );
+          })}
         </div>
+
+        <AnimatedSection delay={300} className="mt-16 text-center">
+          <p className="font-mono text-xs tracking-[0.3em] text-[#8a7a5f]">
+            the adventure never ends.
+          </p>
+        </AnimatedSection>
       </div>
     </section>
   );
