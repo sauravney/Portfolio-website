@@ -4,6 +4,33 @@ import ProjectCard from "./ProjectCard";
 const Projects = () => {
   const projects = [
     {
+      title: "Hivemind",
+      description:
+        "Run a company of AI employees. A Slack-like workspace where AI employees sit in an org chart, from a CEO down to specialists. @mention them in channels and DMs and each replies as themselves, with their own role, playbook, tools and memory. Risky actions wait for your approval, and answers cite your uploaded documents through hybrid search.",
+      imageSrc: "/Hivemind.png",
+      tags: [
+        "Next.js",
+        "Express",
+        "LangGraph",
+        "PostgreSQL",
+        "Qdrant",
+        "Redis",
+        "BullMQ",
+        "AWS",
+      ],
+      repoUrl: "https://github.com/sauravney/Hivemind",
+    },
+    {
+      title: "Glimpse",
+      description:
+        "Explain anything on screen. A Chrome extension that lets you select text or snip any area of a page, such as an image, chart or code, and streams back an explanation, a simpler version, a translation into 18 languages or a summary, right where you're reading.",
+      imageSrc: "/Glimpse.png",
+      tags: ["TypeScript", "React", "Chrome MV3", "Fastify", "OpenRouter", "Claude", "Redis"],
+      liveUrl: "https://www.loom.com/share/9b687b874c8645ec8dbbfc22be9fe8b5",
+      liveLabel: "Watch Demo",
+      repoUrl: "https://github.com/sauravney/Glimpse",
+    },
+    {
       title: "AI Course Generator",
       description:
         "It is an AI-powered platform that dynamically generates educational courses based on user preferences. It leverages modern web technologies and AI tools to provide an interactive learning experience.",

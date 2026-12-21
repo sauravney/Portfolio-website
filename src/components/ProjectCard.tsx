@@ -8,6 +8,7 @@ interface ProjectCardProps {
   imageSrc: string;
   tags: string[];
   liveUrl?: string;
+  liveLabel?: string;
   repoUrl?: string;
   reverse?: boolean;
 }
@@ -18,6 +19,7 @@ const ProjectCard = ({
   imageSrc,
   tags,
   liveUrl,
+  liveLabel = 'Live Preview',
   repoUrl,
   reverse = false,
 }: ProjectCardProps) => {
@@ -65,7 +67,7 @@ const ProjectCard = ({
               className="inline-flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors"
             >
               <ExternalLink size={16} />
-              Live Preview
+              {liveLabel}
             </a>
           )}
           
