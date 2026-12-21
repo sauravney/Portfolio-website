@@ -39,24 +39,25 @@ const Projects = () => {
       liveUrl: "https://edvance-blush.vercel.app/",
       repoUrl: "https://github.com/sauravney/ai-local",
     },
-    {
-      title: "TravelNote",
-      description:
-        "It allows users to track their travel experiences around the world and never miss documenting memorable moments.",
-      imageSrc: "/TravelNote.png",
-      tags: ["React", "Leaflet", "MongoDB", "Bootstrap"],
-      liveUrl: "https://saurav-travel.netlify.app/",
-      repoUrl: "https://github.com/sauravney/TravelNote",
-    },
-    {
-      title: "BlogNation",
-      description:
-        "Built a server-side rendered comprehensive web application enabling users to post, view and comment on blogs seamlessly.",
-      imageSrc: "/Blognation.png",
-      tags: ["EJS", "NodeJs", "MongoDB", "Express"],
-      liveUrl: "#",
-      repoUrl: "https://github.com/sauravney/BlogNation",
-    },
+    // Hidden for now; uncomment to show again.
+    // {
+    //   title: "TravelNote",
+    //   description:
+    //     "It allows users to track their travel experiences around the world and never miss documenting memorable moments.",
+    //   imageSrc: "/TravelNote.png",
+    //   tags: ["React", "Leaflet", "MongoDB", "Bootstrap"],
+    //   liveUrl: "https://saurav-travel.netlify.app/",
+    //   repoUrl: "https://github.com/sauravney/TravelNote",
+    // },
+    // {
+    //   title: "BlogNation",
+    //   description:
+    //     "Built a server-side rendered comprehensive web application enabling users to post, view and comment on blogs seamlessly.",
+    //   imageSrc: "/Blognation.png",
+    //   tags: ["EJS", "NodeJs", "MongoDB", "Express"],
+    //   liveUrl: "#",
+    //   repoUrl: "https://github.com/sauravney/BlogNation",
+    // },
   ];
 
   return (
